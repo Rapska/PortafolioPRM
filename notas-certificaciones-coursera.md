@@ -1,6 +1,6 @@
 # Certificaciones Coursera de Pietro Reyes Moreno — registro verificado
 
-> Nota interna para armar/revisar CVs y postulaciones. No es parte del sitio publicado (no enlazar desde index.html). Última actualización con datos al 22 dic 2026, cuenta Coursera vinculada a "Forus S.A.".
+> Nota interna para armar/revisar CVs y postulaciones. No es parte del sitio publicado (no enlazar desde index.html). Última actualización con datos al 22 dic 2026, cuenta Coursera vinculada a "Forus S.A.". Respaldo paralelo en Google Docs: "Labo — Registro Coursera e insignias (22 dic 2026)" en la carpeta de Drive "RAPSKA PROJECT".
 
 ## Certificados de programa — COMPLETADOS (usar como "Completada" en el CV)
 
@@ -33,6 +33,25 @@
 - Data Analytics for Lean Six Sigma (U. Amsterdam)
 - AI Foundations: How AI Works (IBM)
 - Introduction to Personal Branding (U. Virginia)
+
+## Insignias Credly (10) — verificables de forma independiente, embebidas en cursos-certificaciones.html
+
+Perfil público: https://www.credly.com/users/pietro-reyes-moreno.0cac9835
+
+| Insignia | ID (data-share-badge-id) | Emitida |
+|---|---|---|
+| Product Management Essentials | `a297db1d-2412-416f-ab25-6624386da751` | 9 nov 2026 |
+| Google UX Design Professional Certificate (v.3) | `ba4ebcac-1c6a-4087-af62-73ad04d3e873` | 26 oct 2026 |
+| Google AI Essentials V1 | `61a0cfb3-9f3a-41b7-9da5-d4cb5e4bf054` | 28 sep 2026 |
+| Google AI Fundamentals | `92415177-e627-4ccf-b1b3-07fe27ca9024` | 28 sep 2026 |
+| Google AI for Brainstorming and Planning | `e9d3b068-8a1e-4e43-b10d-30dd9037e1c6` | 28 sep 2026 |
+| Google AI for Content Creation | `41f93705-1e43-4aa5-b22f-9be43c910933` | 28 sep 2026 |
+| Google AI for Research and Insights | `74902053-142b-4369-b463-c55fa92047bf` | 28 sep 2026 |
+| Google AI for Writing and Communicating | `0dceb167-8c94-46bd-8990-85e264b1995e` | 28 sep 2026 |
+| Google AI for Data Analysis | `31258ab4-1cd5-46fa-bb1e-f02547973999` | 22 dic 2026 |
+| Google AI for App Deployment | `845b4f5f-51ba-425d-b759-290b67cdb3ce` | 22 dic 2026 |
+
+⚠️ **NO** están en Credly (aunque en Coursera figuran completados): "AI for App Building" y el certificado profesional "Google AI" en su conjunto. No asumir que tienen insignia Credly.
 
 ## Cursos sueltos completados (no son certificados de programa aparte, son insumo de los de arriba)
 
