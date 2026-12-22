@@ -64,6 +64,21 @@ article p:last-child{margin-bottom:0}
 }
 .foot-contact span,.foot-contact a{display:flex;align-items:center;gap:6px;color:inherit;text-decoration:none}
 .foot-contact svg{width:14px;height:14px;color:var(--petroleo)}
+
+.certs{margin-top:36px;padding-top:24px;border-top:1px solid var(--border)}
+.certs h2{
+  font-family:'Sora',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--petroleo);margin:0 0 14px;
+}
+.cert-grid{display:flex;flex-wrap:wrap;gap:8px}
+.cert-badge{
+  display:flex;flex-direction:column;gap:1px;max-width:220px;
+  font-family:'Sora',sans-serif;font-size:12px;font-weight:600;color:var(--ink);line-height:1.3;
+  padding:8px 12px;border-radius:10px;border:1px solid var(--tint-a-b);background:var(--tint-a);
+}
+.cert-badge small{font-family:'Inter',sans-serif;font-size:10.5px;font-weight:500;color:var(--muted)}
+.cert-badge.progress{background:var(--paper);border-style:dashed}
+.cert-badge.progress small{color:var(--petroleo)}
 </style>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap">
@@ -114,6 +129,18 @@ article p:last-child{margin-bottom:0}
         <p>I apply that same logic today at DHL Global Forwarding, where, beyond my role as coordinator, I automate workflows, design KPIs, and lead the standardization of various processes. And also on my own, building RAPSKA, my own digital ecosystem that guides Chileans, Argentinians, and Uruguayans through their migration process to Germany via the Working Holiday visa. I'm currently formalizing that practical approach — studying Lean Six Sigma and Project Management with Google — and learning more and more about artificial intelligence and user-centered design, two areas I use both at work and on RAPSKA. In my first year at DHL, that same willingness to get involved earned me the company's "HR Ambassadors" recognition.</p>
         <p>Outside of work, I've always been drawn to strategy games — from Age of Empires and Team Fight Tactics to board games and trading card games like Catan, Magic: The Gathering, or Pokémon TCG — probably because it's the same mindset I use to design processes, just applied to a different board. I also practice martial arts (karate when I was younger, taekwondo more recently) and enjoy cycling. Lately I've been spending time learning about AI and UX/UI out of personal curiosity, beyond anything formal, and there was a stretch when I learned a lot about video editing and recording, mainly when my YouTube channel was more active.</p>
       </article>
+
+      <div class="certs">
+        <h2>Certifications</h2>
+        <div class="cert-grid">
+          <span class="cert-badge">Lean Six Sigma<small>Tecnológico de Monterrey</small></span>
+          <span class="cert-badge">Google UX Design<small>Google · Professional Certificate</small></span>
+          <span class="cert-badge">Google AI<small>Google · Professional Certificate</small></span>
+          <span class="cert-badge">Google AI Essentials<small>Google</small></span>
+          <span class="cert-badge progress">IBM Product Manager<small>In progress</small></span>
+          <span class="cert-badge progress">Google Project Management<small>In progress</small></span>
+        </div>
+      </div>
 
       <div class="foot-contact">
         <span><svg viewBox="0 0 24 24"><use href="#ic-li"/></svg>LinkedIn</span>
