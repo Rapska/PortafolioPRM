@@ -22,9 +22,10 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',syste
   display:flex;flex-direction:column;gap:28px;
   padding:28px 20px calc(20px + env(safe-area-inset-bottom,0px));
   padding-left:max(20px, env(safe-area-inset-left,0px));
+  position:sticky;top:0;height:100vh;overflow-y:auto;z-index:5;
 }
 @media (max-width:760px){
-  .side{width:100%;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;flex-wrap:wrap}
+  .side{width:100%;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;flex-wrap:wrap;height:auto}
   .side nav{flex-direction:row!important;gap:14px}
   .side .side-contact{display:none}
 }
@@ -75,7 +76,9 @@ article p:last-child{margin-bottom:0}
   display:flex;flex-direction:column;gap:1px;max-width:220px;
   font-family:'Sora',sans-serif;font-size:12px;font-weight:600;color:var(--ink);line-height:1.3;
   padding:8px 12px;border-radius:10px;border:1px solid var(--tint-a-b);background:var(--tint-a);
+  text-decoration:none;transition:border-color .15s ease;
 }
+a.cert-badge:hover{border-color:var(--turquesa)}
 .cert-badge small{font-family:'Inter',sans-serif;font-size:10.5px;font-weight:500;color:var(--muted)}
 .cert-badge.progress{background:var(--paper);border-style:dashed}
 .cert-badge.progress small{color:var(--petroleo)}
@@ -102,6 +105,7 @@ article p:last-child{margin-bottom:0}
     <nav>
       <a href="index-en.html">Home</a>
       <a href="index-en.html#projects">Projects</a>
+      <a href="cursos-certificaciones-en.html">Courses &amp; Certifications</a>
       <a href="acerca-de-mi-en.html">About</a>
       <a href="index-en.html#contact">Contact</a>
     </nav>
@@ -132,13 +136,14 @@ article p:last-child{margin-bottom:0}
 
       <div class="certs">
         <h2>Certifications</h2>
+        <p class="note" style="font-size:12px;color:var(--muted);margin:0 0 12px">See all in <a href="cursos-certificaciones-en.html" style="color:var(--petroleo)">Courses &amp; Certifications</a>.</p>
         <div class="cert-grid">
-          <span class="cert-badge">Lean Six Sigma<small>Tecnológico de Monterrey</small></span>
-          <span class="cert-badge">Google UX Design<small>Google · Professional Certificate</small></span>
-          <span class="cert-badge">Google AI<small>Google · Professional Certificate</small></span>
-          <span class="cert-badge">Google AI Essentials<small>Google</small></span>
-          <span class="cert-badge progress">IBM Product Manager<small>In progress</small></span>
-          <span class="cert-badge progress">Google Project Management<small>In progress</small></span>
+          <a class="cert-badge" href="https://coursera.org/verify/specialization/FZPADTXTK4QH" target="_blank" rel="noopener">Lean Six Sigma<small>Tecnológico de Monterrey</small></a>
+          <a class="cert-badge" href="https://coursera.org/verify/professional-cert/CGI33EDB56OH" target="_blank" rel="noopener">Google UX Design<small>Google · Professional Certificate</small></a>
+          <a class="cert-badge" href="https://coursera.org/verify/professional-cert/WWLGDJGYQ1YK" target="_blank" rel="noopener">Google AI<small>Google · Professional Certificate</small></a>
+          <a class="cert-badge" href="https://coursera.org/verify/specialization/E8BT25DCAPDK" target="_blank" rel="noopener">Google AI Essentials<small>Google</small></a>
+          <span class="cert-badge progress">IBM Product Manager<small>In progress · locked</small></span>
+          <span class="cert-badge progress">Google Project Management<small>In progress · locked</small></span>
         </div>
       </div>
 

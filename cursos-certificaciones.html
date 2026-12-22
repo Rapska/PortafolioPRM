@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cursos y Certificaciones</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Misma identidad y estructura que las páginas de detalle anteriores. */
+:root{
+  --petroleo:#155E75; --petroleo-dark:#0E4A5E; --turquesa:#40E0D0;
+  --ink:#10303B; --paper:#FFFFFF; --tint-a:#EAFBF8; --tint-a-b:#BFEDE6;
+  --muted:#5C7A82; --border:#E1EDEE;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',system-ui,sans-serif}
+.shell{display:flex;min-height:100vh}
+@media (max-width:760px){ .shell{flex-direction:column;min-height:0} }
+
+.side{
+  width:230px;flex:none;background:var(--petroleo);color:#EAFBF8;
+  display:flex;flex-direction:column;gap:28px;
+  padding:28px 20px calc(20px + env(safe-area-inset-bottom,0px));
+  padding-left:max(20px, env(safe-area-inset-left,0px));
+  position:sticky;top:0;height:100vh;overflow-y:auto;z-index:5;
+}
+@media (max-width:760px){
+  .side{width:100%;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;flex-wrap:wrap;height:auto}
+  .side nav{flex-direction:row!important;gap:14px}
+  .side .side-contact{display:none}
+}
+.brand-block{display:flex;align-items:center;gap:10px}
+.brand-block svg{width:26px;height:26px;color:var(--turquesa)}
+.brand-block .name{font-family:'Sora',sans-serif;font-weight:600;font-size:15px;line-height:1.25}
+.side nav{display:flex;flex-direction:column;gap:14px;font-family:'Sora',sans-serif;font-size:13px}
+.side nav a{color:#CFEFEA;text-decoration:none;opacity:.85}
+.side-contact{margin-top:auto;display:flex;flex-direction:column;gap:11px;font-size:12px;color:#CFEFEA}
+.side-contact span,.side-contact a{display:flex;align-items:center;gap:7px;color:inherit;text-decoration:none}
+.side-contact svg{width:14px;height:14px;flex:none;color:var(--turquesa)}
+
+.main{flex:1;min-width:0}
+.article{max-width:680px;margin:0 auto;padding:36px 24px calc(60px + env(safe-area-inset-bottom,0px))}
+.top-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.back{
+  display:inline-flex;align-items:center;gap:6px;font-family:'Sora',sans-serif;font-size:12.5px;
+  color:var(--petroleo);text-decoration:none;font-weight:600;
+}
+.back svg{width:13px;height:13px}
+.lang{
+  font-family:'Sora',sans-serif;font-size:11px;font-weight:600;color:var(--petroleo);
+  border:1px solid var(--tint-a-b);background:var(--tint-a);border-radius:20px;padding:5px 12px;
+  text-decoration:none;flex:none;
+}
+
+.case-head h1{
+  font-family:'Sora',sans-serif;font-weight:700;font-size:28px;line-height:1.2;margin:0 0 10px;text-wrap:balance;
+}
+.case-head .dek{font-size:14.5px;color:var(--muted);line-height:1.6;margin:0 0 30px;max-width:60ch}
+
+section{margin-bottom:32px}
+section h2{
+  font-family:'Sora',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--petroleo);margin:0 0 16px;
+}
+
+.cert-cards{display:flex;flex-direction:column;gap:10px}
+.cert-card{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  border:1px solid var(--border);border-radius:12px;padding:14px 16px;
+}
+.cert-card .meta{font-family:'Sora',sans-serif;font-size:13.5px;font-weight:600;color:var(--ink)}
+.cert-card .meta small{display:block;font-family:'Inter',sans-serif;font-size:11.5px;font-weight:500;color:var(--muted);margin-top:2px}
+.cert-links{display:flex;gap:8px;flex-wrap:wrap;flex:none}
+.cert-link{
+  display:inline-flex;align-items:center;gap:5px;font-family:'Sora',sans-serif;font-size:11.5px;font-weight:600;
+  color:var(--petroleo);text-decoration:none;border:1px solid var(--tint-a-b);background:var(--tint-a);
+  border-radius:20px;padding:6px 12px;white-space:nowrap;
+}
+.cert-link svg{width:10px;height:10px}
+.cert-link.credly{background:var(--paper);border-color:var(--border);color:var(--muted)}
+
+.badge-grid{display:flex;flex-wrap:wrap;gap:8px}
+.badge{
+  display:flex;flex-direction:column;gap:1px;max-width:220px;
+  font-family:'Sora',sans-serif;font-size:12px;font-weight:600;color:var(--ink);line-height:1.3;
+  padding:8px 12px;border-radius:10px;border:1px solid var(--tint-a-b);background:var(--tint-a);
+  text-decoration:none;
+}
+.badge small{font-family:'Inter',sans-serif;font-size:10.5px;font-weight:500;color:var(--muted)}
+
+.progress-list{display:flex;flex-direction:column;gap:8px}
+.progress-item{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  border:1px dashed var(--border);border-radius:12px;padding:12px 16px;
+}
+.progress-item .meta{font-family:'Sora',sans-serif;font-size:13px;font-weight:600;color:var(--ink)}
+.progress-item .meta small{display:block;font-family:'Inter',sans-serif;font-size:11px;font-weight:500;color:var(--muted);margin-top:2px}
+.progress-tag{
+  font-family:'Sora',sans-serif;font-size:11px;font-weight:600;color:var(--petroleo);
+  background:var(--tint-a);border-radius:20px;padding:5px 10px;flex:none;
+}
+
+.note{font-size:12.5px;color:var(--muted);line-height:1.6;max-width:62ch}
+
+.foot-contact{
+  margin-top:40px;padding-top:20px;border-top:1px solid var(--border);
+  display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);
+}
+.foot-contact span,.foot-contact a{display:flex;align-items:center;gap:6px;color:inherit;text-decoration:none}
+.foot-contact svg{width:14px;height:14px;color:var(--petroleo)}
+</style>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap">
+
+<svg width="0" height="0" style="position:absolute">
+<defs>
+<g id="ic-compass"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 6l1.8 4.2L18 12l-4.2 1.8L12 18l-1.8-4.2L6 12l4.2-1.8z" fill="currentColor"/></g>
+<g id="ic-li"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8.3" r="1.3" fill="currentColor"/><path d="M8 11v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12 17v-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12 13.5c0-1.5 1-2.3 2.1-2.3 1.1 0 1.9.8 1.9 2.3V17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="ic-mail"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="ic-chat"><path d="M12 3.6c-4.7 0-8.4 3.6-8.4 8 0 1.8.6 3.4 1.7 4.7L4.3 20l3.9-1.1c1.2.6 2.5.9 3.8.9 4.7 0 8.4-3.6 8.4-8s-3.7-8.2-8.4-8.2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.2 10.1c0 2.7 2.2 4.9 4.9 4.9.4 0 .7-.3.7-.7v-.8c0-.3-.2-.5-.4-.6l-1.2-.4c-.2-.1-.5 0-.6.2l-.3.4c-.9-.5-1.6-1.2-2.1-2.1l.4-.3c.2-.1.3-.4.2-.6l-.4-1.2c-.1-.2-.3-.4-.6-.4h-.8c-.4 0-.7.3-.8.7z" fill="currentColor"/></g>
+<g id="ic-back"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="ic-ext"><path d="M9 6h9v9M18 6L9 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+</defs>
+</svg>
+
+<div class="shell">
+  <aside class="side">
+    <div class="brand-block">
+      <svg viewBox="0 0 24 24"><use href="#ic-compass"/></svg>
+      <div class="name">Pietro<br>Reyes Moreno</div>
+    </div>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="index.html#proyectos">Proyectos</a>
+      <a href="cursos-certificaciones.html">Cursos y Certificaciones</a>
+      <a href="acerca-de-mi.html">Acerca de mí</a>
+      <a href="index.html#contacto">Contacto</a>
+    </nav>
+    <div class="side-contact">
+      <span><svg viewBox="0 0 24 24"><use href="#ic-li"/></svg>LinkedIn</span>
+      <a href="mailto:reyesmoreno.p@gmail.com"><svg viewBox="0 0 24 24"><use href="#ic-mail"/></svg>reyesmoreno.p@gmail.com</a>
+      <a href="https://wa.me/56955259262" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#ic-chat"/></svg>WhatsApp</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="article">
+      <div class="top-row">
+        <a class="back" href="index.html"><svg viewBox="0 0 24 24"><use href="#ic-back"/></svg>Volver al inicio</a>
+        <a class="lang" href="cursos-certificaciones-en.html">EN</a>
+      </div>
+
+      <div class="case-head">
+        <h1>Cursos y Certificaciones</h1>
+        <p class="dek">Formación activa en mejora continua, IA aplicada, diseño de producto y gestión de proyectos. Cada certificado enlaza a su verificación pública en Coursera o Credly — nada aquí es una captura de pantalla.</p>
+      </div>
+
+      <section>
+        <h2>Certificados de programa</h2>
+        <div class="cert-cards">
+          <div class="cert-card">
+            <div class="meta">Lean Six Sigma (especialización)<small>Tecnológico de Monterrey · completado nov 2026 · 4 cursos</small></div>
+            <div class="cert-links">
+              <a class="cert-link" href="https://coursera.org/verify/specialization/FZPADTXTK4QH" target="_blank" rel="noopener">Ver en Coursera<svg viewBox="0 0 24 24"><use href="#ic-ext"/></svg></a>
+            </div>
+          </div>
+          <div class="cert-card">
+            <div class="meta">Google UX Design<small>Google · certificado profesional · completado 26 oct 2026 · 8 cursos</small></div>
+            <div class="cert-links">
+              <a class="cert-link" href="https://coursera.org/verify/professional-cert/CGI33EDB56OH" target="_blank" rel="noopener">Ver en Coursera<svg viewBox="0 0 24 24"><use href="#ic-ext"/></svg></a>
+              <a class="cert-link credly" href="https://www.credly.com/badges/ba4ebcac-1c6a-4087-af62-73ad04d3e873" target="_blank" rel="noopener">Insignia Credly<svg viewBox="0 0 24 24"><use href="#ic-ext"/></svg></a>
+            </div>
+          </div>
+          <div class="cert-card">
+            <div class="meta">Google AI<small>Google · certificado profesional · completado sep 2026 · 8 cursos</small></div>
+            <div class="cert-links">
+              <a class="cert-link" href="https://coursera.org/verify/professional-cert/WWLGDJGYQ1YK" target="_blank" rel="noopener">Ver en Coursera<svg viewBox="0 0 24 24"><use href="#ic-ext"/></svg></a>
+            </div>
+          </div>
+          <div class="cert-card">
+            <div class="meta">Google AI Essentials (especialización)<small>Google · completado sep 2026 · 5 cursos</small></div>
+            <div class="cert-links">
+              <a class="cert-link" href="https://coursera.org/verify/specialization/E8BT25DCAPDK" target="_blank" rel="noopener">Ver en Coursera<svg viewBox="0 0 24 24"><use href="#ic-ext"/></svg></a>
+              <a class="cert-link credly" href="https://www.credly.com/badges/61a0cfb3-9f3a-41b7-9da5-d4cb5e4bf054" target="_blank" rel="noopener">Insignia Credly<svg viewBox="0 0 24 24"><use href="#ic-ext"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Insignias Credly</h2>
+        <div class="badge-grid">
+          <a class="badge" href="https://www.credly.com/badges/a297db1d-2412-416f-ab25-6624386da751" target="_blank" rel="noopener">Product Management Essentials<small>Emitida 9 nov 2026</small></a>
+          <a class="badge" href="https://www.credly.com/badges/ba4ebcac-1c6a-4087-af62-73ad04d3e873" target="_blank" rel="noopener">Google UX Design Professional Certificate (v.3)<small>Emitida 26 oct 2026</small></a>
+          <a class="badge" href="https://www.credly.com/badges/61a0cfb3-9f3a-41b7-9da5-d4cb5e4bf054" target="_blank" rel="noopener">Google AI Essentials V1<small>Emitida 28 sep 2026</small></a>
+          <a class="badge" href="https://www.credly.com/badges/92415177-e627-4ccf-b1b3-07fe27ca9024" target="_blank" rel="noopener">Google AI Fundamentals<small>Emitida 28 sep 2026</small></a>
+          <a class="badge" href="https://www.credly.com/badges/e9d3b068-8a1e-4e43-b10d-30dd9037e1c6" target="_blank" rel="noopener">AI for Brainstorming and Planning<small>Emitida 28 sep 2026</small></a>
+          <a class="badge" href="https://www.credly.com/badges/41f93705-1e43-4aa5-b22f-9be43c910933" target="_blank" rel="noopener">AI for Content Creation<small>Emitida 28 sep 2026</small></a>
+          <a class="badge" href="https://www.credly.com/badges/74902053-142b-4369-b463-c55fa92047bf" target="_blank" rel="noopener">AI for Research and Insights<small>Emitida 28 sep 2026</small></a>
+          <a class="badge" href="https://www.credly.com/badges/0dceb167-8c94-46bd-8990-85e264b1995e" target="_blank" rel="noopener">AI for Writing and Communicating<small>Emitida 28 sep 2026</small></a>
+        </div>
+        <p class="note" style="margin-top:14px">Todas las insignias en <a href="https://www.credly.com/users/pietro-reyes-moreno.0cac9835" target="_blank" rel="noopener" style="color:var(--petroleo)">mi perfil de Credly</a>.</p>
+      </section>
+
+      <section>
+        <h2>En curso</h2>
+        <div class="progress-list">
+          <div class="progress-item">
+            <div class="meta">IBM Product Manager Professional Certificate<small>IBM · 7 cursos · falta por desbloquear</small></div>
+            <span class="progress-tag">2 de 7 completos</span>
+          </div>
+          <div class="progress-item">
+            <div class="meta">Google Project Management Professional Certificate<small>Google · 7 cursos · falta por desbloquear</small></div>
+            <span class="progress-tag">2 de 7 completos</span>
+          </div>
+        </div>
+        <p class="note" style="margin-top:12px">Sin certificado final todavía, por lo que no enlazan a una verificación — se actualizará cuando se completen.</p>
+      </section>
+
+      <div class="foot-contact">
+        <span><svg viewBox="0 0 24 24"><use href="#ic-li"/></svg>LinkedIn</span>
+        <a href="mailto:reyesmoreno.p@gmail.com"><svg viewBox="0 0 24 24"><use href="#ic-mail"/></svg>reyesmoreno.p@gmail.com</a>
+        <a href="https://wa.me/56955259262" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><use href="#ic-chat"/></svg>WhatsApp</a>
+      </div>
+    </div>
+  </main>
+</div>

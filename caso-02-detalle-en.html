@@ -22,9 +22,10 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',syste
   display:flex;flex-direction:column;gap:28px;
   padding:28px 20px calc(20px + env(safe-area-inset-bottom,0px));
   padding-left:max(20px, env(safe-area-inset-left,0px));
+  position:sticky;top:0;height:100vh;overflow-y:auto;z-index:5;
 }
 @media (max-width:760px){
-  .side{width:100%;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;flex-wrap:wrap}
+  .side{width:100%;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;flex-wrap:wrap;height:auto}
   .side nav{flex-direction:row!important;gap:14px}
   .side .side-contact{display:none}
 }
@@ -118,6 +119,7 @@ article p:last-child{margin-bottom:0}
     <nav>
       <a href="index-en.html">Home</a>
       <a href="index-en.html#projects">Projects</a>
+      <a href="cursos-certificaciones-en.html">Courses &amp; Certifications</a>
       <a href="acerca-de-mi-en.html">About</a>
       <a href="index-en.html#contact">Contact</a>
     </nav>
